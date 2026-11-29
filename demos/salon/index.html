@@ -67,6 +67,10 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pink);ou
 .stats div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
 .stats b{display:block;font:800 30px Fraunces,serif}
 .hide{display:none!important}
+.art{animation:float 7s ease-in-out infinite}@keyframes float{50%{transform:translateY(-12px) rotate(-1deg)}}
+.slot,.day{transition:transform .15s,background .2s}.slot:not(:disabled):hover,.day:not(:disabled):hover{transform:translateY(-2px)}
+.done h3{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.art,.done h3{animation:none}}
 .book>*,.hero>*{min-width:0}body{overflow-x:hidden}
 .badge{position:fixed;right:14px;bottom:14px;z-index:9;background:#111;color:#fff;font:600 13px Inter,system-ui;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px #0004}
 .badge span{color:#7fe0d2}
@@ -79,7 +83,7 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pink);ou
 
 <div id="customer">
 <header class="hero">
-  <div>
+  <div data-enter>
     <h1>Hair that makes you <em>glow.</em></h1>
     <p>Silk presses, braids and styling in a calm, pink-lit studio. Pick your service and time below. No more waiting for a WhatsApp reply.</p>
     <a class="cta" href="#services">Book in 30 seconds →</a>
@@ -171,5 +175,6 @@ $("tC").onclick=()=>{$("customer").classList.remove("hide");$("owner").classList
 $("tO").onclick=()=>{$("owner").classList.remove("hide");$("customer").classList.add("hide");$("tO").classList.add("on");$("tC").classList.remove("on");owner()};
 render();
 </script>
+<script src="../../assets/motion.js" data-reveal="section h2, .card, .panel" data-tilt=".card" data-shine=".cta" defer></script>
 </body>
 </html>

@@ -51,6 +51,11 @@ input{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);ba
 .x{float:right;background:none;border:0;color:var(--muted);font-size:28px;cursor:pointer}
 .err{color:#ff9b7a;font-size:14px;min-height:20px}
 button:focus-visible,input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.bigplate{animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.item svg{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.item:hover svg{transform:scale(1.05) rotate(-3deg)}
+.qty b{display:inline-block;animation:pop .3s ease}@keyframes pop{from{transform:scale(1.6)}}
+.sheet{animation:slide .35s cubic-bezier(.2,.7,.2,1)}@keyframes slide{from{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.bigplate,.qty b,.sheet{animation:none}}
 .badge{position:fixed;right:14px;top:14px;z-index:9;background:#111;color:#fff;font:600 13px Inter,system-ui;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px #0004}
 .badge span{color:#7fe0d2}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.bigplate{max-width:260px;order:-1}.grid{grid-template-columns:1fr 1fr}.badge{top:auto;bottom:90px}}
@@ -61,7 +66,7 @@ button:focus-visible,input:focus{outline:2px solid var(--gold);outline-offset:2p
 <div class="wrap">
 <header><div class="logo">Mama Ada's <i>Kitchen</i></div><span class="open">● Open · ready in 25 min</span></header>
 <section class="hero">
-  <div>
+  <div data-enter>
     <h1>Home-cooked. <em>Hot.</em> Ready when you are.</h1>
     <p>Pick your plates, tap send, and your order lands straight in our WhatsApp. Pickup or delivery, no app to download.</p>
   </div>
@@ -115,5 +120,6 @@ $("send").onclick=()=>{const n=$("nm").value.trim(),a=$("ad").value.trim();const
  open("https://wa.me/15550100000?text="+encodeURIComponent(msg),"_blank")};
 grid();
 </script>
+<script src="../../assets/motion.js" data-reveal=".item" data-tilt=".item" data-shine=".send" defer></script>
 </body>
 </html>

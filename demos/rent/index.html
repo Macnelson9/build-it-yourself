@@ -48,6 +48,10 @@ dialog::backdrop{background:#17142b88}
 dialog label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
 dialog input{width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);font:inherit}
 button:focus-visible,input:focus{outline:2px solid var(--violet);outline-offset:2px}
+#bars rect{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}#bars rect:nth-of-type(2){animation-delay:.08s}#bars rect:nth-of-type(3){animation-delay:.16s}#bars rect:nth-of-type(4){animation-delay:.24s}#bars rect:nth-of-type(5){animation-delay:.32s}#bars rect:nth-of-type(6){animation-delay:.4s}@keyframes grow{from{transform:scaleY(0)}}
+#ring circle+circle{animation:draw 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes draw{from{stroke-dasharray:0 400}}
+tbody tr{transition:background .2s}tbody tr:hover td{background:#f8f6ff}
+@media (prefers-reduced-motion:reduce){#bars rect,#ring circle+circle{animation:none}}
 .badge{position:fixed;right:14px;bottom:14px;z-index:9;background:#111;color:#fff;font:600 13px Manrope,system-ui;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px #0004}
 .badge span{color:#7fe0d2}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}aside nav{display:none}.logo{margin:0}main{padding:18px 16px 80px}.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
@@ -57,7 +61,7 @@ button:focus-visible,input:focus{outline:2px solid var(--violet);outline-offset:
 <div class="app">
 <aside><div class="logo"><div></div>RentBook</div><nav><a class="on" href="#">Overview</a><a href="#">Tenants</a><a href="#">Payments</a><a href="#">Reminders</a></nav></aside>
 <main>
-  <div class="head"><div><h1 id="hi">This month</h1><div class="sub">12 units · Maple Court & Oak Row (demo)</div></div><button class="btn" id="add">+ Add tenant</button></div>
+  <div class="head" data-enter><div><h1 id="hi">This month</h1><div class="sub">12 units · Maple Court & Oak Row (demo)</div></div><button class="btn" id="add">+ Add tenant</button></div>
   <div class="kpis">
     <div class="k"><small>Collected</small><b id="kC">$0</b><span class="up" id="kCp"></span></div>
     <div class="k"><small>Still owed</small><b id="kO">$0</b><span class="dn" id="kOn"></span></div>
@@ -107,5 +111,6 @@ $("add").onclick=()=>$("dlg").showModal();
 $("dlg").addEventListener("close",()=>{if($("dlg").returnValue!=="ok")return;T.push({n:$("fn").value,u:$("fu").value,r:+$("fr").value,d:+$("fd").value,p:false,ph:$("fp").value||"+1555"});save();$("f").reset();render()});
 render();
 </script>
+<script src="../../assets/motion.js" data-reveal=".k, .panel" data-tilt=".k" data-shine=".btn" defer></script>
 </body>
 </html>

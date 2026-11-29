@@ -19,12 +19,27 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-u
 a{color:var(--accent)}
 h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em}
 .hero{background:var(--brand);color:#fff;padding:52px 0 70px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;width:600px;height:600px;right:-200px;top:-260px;border-radius:50%;background:radial-gradient(circle,#2BB3A066,transparent 70%)}
-.hero .wrap{position:relative}
+.blob{position:absolute;width:640px;height:640px;right:-220px;top:-280px;border-radius:50%;background:radial-gradient(circle,#2BB3A077,transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:420px;height:420px;left:-160px;bottom:-240px;border-radius:50%;background:radial-gradient(circle,#c6f43233,transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(120px,-60px) scale(1.15)}}
+.hero h1 mark{background:linear-gradient(90deg,#c6f432,#7fe0d2,#c6f432);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.hero h1 s{position:relative}
+.marquee{overflow:hidden;background:var(--lime);color:#0b3b36;font:800 18px "Bricolage Grotesque",Inter,sans-serif;padding:12px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 38s linear infinite;padding-left:0}
+.marquee span{margin:0 18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.strip a{animation:bob 6s ease-in-out infinite}.strip a:nth-child(2){animation-delay:-1.5s}.strip a:nth-child(3){animation-delay:-3s}.strip a:nth-child(4){animation-delay:-4.5s}
+@keyframes bob{50%{translate:0 -6px}}
+.demo img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.demo:hover img{transform:scale(1.03)}
+.demo{transition:box-shadow .3s}.demo:hover{box-shadow:0 24px 50px -24px #0b3b3666}
+.btn{transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.hero::after,.hero h1 mark,.marquee div,.strip a{animation:none}.hero h1 mark{color:var(--lime);background:none}}
+.hero .wrap{position:relative;z-index:1}
 .kicker{display:inline-block;letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:700;color:#0b3b36;background:var(--lime);padding:5px 12px;border-radius:999px}
 .hero h1{font-size:clamp(38px,6.4vw,72px);line-height:1.02;margin:18px 0 18px;max-width:900px;font-weight:800}
 .hero h1 s{text-decoration-thickness:5px;text-decoration-color:#ff6b5a;color:#9fd3cb}
-.hero h1 mark{background:none;color:var(--lime)}
+
 .lead{font-size:20px;color:#d4ebe6;max-width:680px;margin:0 0 26px}
 .btn{display:inline-block;background:var(--lime);color:#0b3b36;font-weight:800;font-size:19px;padding:17px 30px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px -10px #c6f43299}
 .btn:hover{filter:brightness(1.05)}
@@ -93,7 +108,8 @@ footer{color:var(--muted);font-size:14px;padding:32px 0 90px}
 <body>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="blob" data-parallax="0.25" aria-hidden="true"></div>
+  <div class="wrap" data-enter>
     <span class="kicker">For business owners. Zero coding.</span>
     <h1>The app a developer quoted you <s>$5,000</s> for? <mark>Build it yourself this weekend.</mark></h1>
     <p class="lead">Every site below was built by AI from the prompts in this book. Click them. They work. In two evenings, you'll have one for your own business, live on the internet.</p>
@@ -107,6 +123,7 @@ footer{color:var(--muted);font-size:14px;padding:32px 0 90px}
     </div>
   </div>
 </header>
+<div class="marquee" aria-hidden="true"><div><span>Salons</span><span>✦</span><span>Cleaners</span><span>✦</span><span>Restaurants</span><span>✦</span><span>Landlords</span><span>✦</span><span>Tutors</span><span>✦</span><span>Caterers</span><span>✦</span><span>Barbers</span><span>✦</span><span>Shops</span><span>✦</span><span>Mechanics</span><span>✦</span><span>Photographers</span><span>✦</span><span>Bakeries</span><span>✦</span><span>Freelancers</span><span>✦</span><span>Salons</span><span>✦</span><span>Cleaners</span><span>✦</span><span>Restaurants</span><span>✦</span><span>Landlords</span><span>✦</span><span>Tutors</span><span>✦</span><span>Caterers</span><span>✦</span><span>Barbers</span><span>✦</span><span>Shops</span><span>✦</span><span>Mechanics</span><span>✦</span><span>Photographers</span><span>✦</span><span>Bakeries</span><span>✦</span><span>Freelancers</span><span>✦</span></div></div>
 
 <main>
 <section>
@@ -114,9 +131,9 @@ footer{color:var(--muted);font-size:14px;padding:32px 0 90px}
     <h2>Right now, the lack of an app is costing you.</h2>
     <p class="sub">Not in one big bill. In small leaks you stopped noticing: the WhatsApp replies at 11pm, the double booking, the quote you priced wrong, the customer who gave up waiting and went next door.</p>
     <div class="cost">
-      <div class="bad"><small>Hiring an agency</small><b>$3,000+</b>and weeks of back-and-forth before you see anything</div>
+      <div class="bad"><small>Hiring an agency</small><b data-count="3000" data-prefix="$" data-suffix="+">$3,000+</b>and weeks of back-and-forth before you see anything</div>
       <div class="bad"><small>Doing nothing</small><b>Hours/week</b>answering the same questions, by hand, forever</div>
-      <div class="good"><small>Building it yourself</small><b>$30</b>plus mostly free tools, and you own it and can change it any time</div>
+      <div class="good"><small>Building it yourself</small><b data-count="30" data-prefix="$">$30</b>plus mostly free tools, and you own it and can change it any time</div>
     </div>
   </div>
 </section>
@@ -248,5 +265,6 @@ footer{color:var(--muted);font-size:14px;padding:32px 0 90px}
 </footer>
 
 <div class="stick"><a class="btn" href="#buy">Get the book · $30</a></div>
+<script src="assets/motion.js" data-reveal="section h2, .sub, .cost>div, .demo, .steps>div, .objection, .toc li, ul.check li, .offer, .faq details" data-tilt=".demo, .cost>div" data-shine=".btn, .open" defer></script>
 </body>
 </html>
