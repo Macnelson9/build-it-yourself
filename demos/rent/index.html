@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RentBook · Who's paid, who's late</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f4fb;--card:#fff;--ink:#17142b;--muted:#6f6a8a;--line:#e7e4f3;--violet:#6d4aff;--green:#12b76a;--red:#f04438;--amber:#f79009}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--ink);color:#fff;padding:22px 16px}
+.logo{font:800 22px Manrope;display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.logo div{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#6d4aff,#ff6ad5)}
+aside a{display:block;color:#bdb8d6;text-decoration:none;padding:10px 12px;border-radius:10px;margin-bottom:4px;font-weight:600}
+aside a.on{background:#ffffff14;color:#fff}
+main{padding:26px 28px 80px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+h1{font:800 30px Manrope;margin:0;letter-spacing:-.02em}
+.sub{color:var(--muted)}
+.btn{background:var(--violet);color:#fff;border:0;padding:12px 18px;border-radius:12px;font:700 14px Manrope;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.k small{color:var(--muted);font-weight:600}
+.k b{display:block;font:800 28px Manrope;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.k .up{color:var(--green);font-size:13px;font-weight:700}.k .dn{color:var(--red);font-size:13px;font-weight:700}
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px;margin-bottom:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.panel h3{margin:0 0 10px;font:800 16px Manrope}
+.ring{display:flex;align-items:center;gap:20px}
+.ring svg{width:150px;height:150px;flex:none}
+.legend div{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%}
+.bars svg{width:100%;height:190px}
+table{width:100%;border-collapse:collapse}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr.late td{background:#fff5f4}
+.av{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:800;font-size:13px;margin-right:10px;vertical-align:middle}
+.st{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.paid{background:#dcfae6;color:#067647}.late{background:#fee4e2;color:#b42318}.due{background:#fef0c7;color:#93370d}
+.mini{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font:700 12px Manrope;cursor:pointer;margin:2px;color:var(--ink)}
+.tablewrap{overflow-x:auto}
+dialog{border:0;border-radius:20px;padding:22px;width:min(420px,92vw)}
+dialog::backdrop{background:#17142b88}
+dialog label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+dialog input{width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);font:inherit}
+button:focus-visible,input:focus{outline:2px solid var(--violet);outline-offset:2px}
+.badge{position:fixed;right:14px;bottom:14px;z-index:9;background:#111;color:#fff;font:600 13px Manrope,system-ui;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px #0004}
+.badge span{color:#7fe0d2}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}aside nav{display:none}.logo{margin:0}main{padding:18px 16px 80px}.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="logo"><div></div>RentBook</div><nav><a class="on" href="#">Overview</a><a href="#">Tenants</a><a href="#">Payments</a><a href="#">Reminders</a></nav></aside>
+<main>
+  <div class="head"><div><h1 id="hi">This month</h1><div class="sub">12 units · Maple Court & Oak Row (demo)</div></div><button class="btn" id="add">+ Add tenant</button></div>
+  <div class="kpis">
+    <div class="k"><small>Collected</small><b id="kC">$0</b><span class="up" id="kCp"></span></div>
+    <div class="k"><small>Still owed</small><b id="kO">$0</b><span class="dn" id="kOn"></span></div>
+    <div class="k"><small>Late tenants</small><b id="kL">0</b><span class="dn">needs a nudge</span></div>
+    <div class="k"><small>Occupancy</small><b id="kOc">0%</b><span class="up">units filled</span></div>
+  </div>
+  <div class="two">
+    <div class="panel"><h3>Collection this month</h3><div class="ring"><svg viewBox="0 0 120 120" id="ring"></svg><div class="legend" id="leg"></div></div></div>
+    <div class="panel bars"><h3>Rent collected, last 6 months</h3><svg viewBox="0 0 600 190" id="bars" role="img" aria-label="Bar chart of rent collected over the last 6 months"></svg></div>
+  </div>
+  <div class="panel"><h3>Tenants</h3><div class="tablewrap"><table><thead><tr><th>Tenant</th><th>Unit</th><th>Rent</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</main>
+</div>
+<dialog id="dlg"><form method="dialog" id="f"><h3 style="margin:0">New tenant</h3>
+<label>Name<input id="fn" required></label><label>Unit<input id="fu" required placeholder="e.g. 4B"></label><label>Monthly rent ($)<input id="fr" type="number" min="1" required></label><label>Due day of month<input id="fd" type="number" min="1" max="28" value="1" required></label><label>Phone<input id="fp" type="tel"></label>
+<div style="display:flex;gap:8px;margin-top:16px"><button class="btn" value="ok">Save</button><button class="mini" value="cancel" formnovalidate>Cancel</button></div></form></dialog>
+<a class="badge" href="../../#samples">Built with the <span>Build It Yourself</span> prompts →</a>
+<script>
+const KEY="rentbook";const $=id=>document.getElementById(id);
+const seed=[["Daniel Okafor","1A",1150,1,1],["Priya Shah","1B",1100,1,1],["Marcus Lee","2A",1250,1,0],["Sofia Garcia","2B",1200,5,1],["Kemi Adeyemi","3A",980,1,1],["Tom Becker","3B",1020,10,0],["Aisha Bello","4A",1300,1,1],["Liam O'Neil","4B",1300,15,0],["Chen Wei","5A",1180,1,1],["Grace Kim","5B",1150,3,1],["Noah Brown","6A",1400,1,0]].map(([n,u,r,d,p])=>({n,u,r,d,p:!!p,ph:"+15550100"+Math.floor(Math.random()*90+10)}));
+let T;try{T=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!T)T=seed;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
+const cols=["#6d4aff","#ff6ad5","#12b76a","#f79009","#2e90fa","#ee46bc"];
+const today=new Date().getDate();
+const money=v=>"$"+v.toLocaleString("en-US");
+function status(t){return t.p?"paid":today>t.d+3?"late":"due"}
+function render(){
+ $("hi").textContent=new Date().toLocaleDateString("en",{month:"long",year:"numeric"});
+ const paid=T.filter(t=>t.p),owed=T.filter(t=>!t.p),late=T.filter(t=>status(t)==="late");
+ const c=paid.reduce((a,t)=>a+t.r,0),o=owed.reduce((a,t)=>a+t.r,0),pct=Math.round(c/(c+o||1)*100);
+ $("kC").textContent=money(c);$("kCp").textContent=pct+"% of expected";$("kO").textContent=money(o);$("kOn").textContent=owed.length+" tenants";$("kL").textContent=late.length;$("kOc").textContent=Math.round(T.length/12*100)+"%";
+ const R=50,C=2*Math.PI*R,lp=late.reduce((a,t)=>a+t.r,0)/(c+o||1),dp=1-pct/100-lp;
+ const seg=(f,off,col)=>f<=0.001?"":`<circle cx="60" cy="60" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${f*C} ${C}" stroke-dashoffset="${-off*C}" transform="rotate(-90 60 60)" stroke-linecap="butt"/>`;
+ $("ring").innerHTML=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="#eee" stroke-width="16"/>${seg(pct/100,0,"#12b76a")}${seg(dp,pct/100,"#f79009")}${seg(lp,pct/100+dp,"#f04438")}<text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#17142b">${pct}%</text><text x="60" y="76" text-anchor="middle" font-size="10" fill="#6f6a8a">collected</text>`;
+ $("leg").innerHTML=`<div><span class="dot" style="background:#12b76a"></span>Paid ${paid.length}</div><div><span class="dot" style="background:#f79009"></span>Due ${owed.length-late.length}</div><div><span class="dot" style="background:#f04438"></span>Late ${late.length}</div>`;
+ const hist=[11200,11950,12100,11800,12650,c];const mx=13500;
+ const ms=[...Array(6)].map((_,i)=>{const d=new Date();d.setMonth(d.getMonth()-5+i);return d.toLocaleDateString("en",{month:"short"})});
+ $("bars").innerHTML=[0,.5,1].map(g=>`<line x1="40" x2="600" y1="${160-g*140}" y2="${160-g*140}" stroke="#eee"/><text x="34" y="${164-g*140}" text-anchor="end" font-size="11" fill="#6f6a8a">${Math.round(mx*g/1000)}k</text>`).join("")+hist.map((v,i)=>{const h=v/mx*140,x=60+i*90;return `<rect x="${x}" y="${160-h}" width="54" height="${h}" rx="8" fill="${i===5?"#6d4aff":"#d9d0ff"}"><title>${ms[i]}: ${money(v)}</title></rect><text x="${x+27}" y="180" text-anchor="middle" font-size="12" fill="#6f6a8a">${ms[i]}</text><text x="${x+27}" y="${154-h}" text-anchor="middle" font-size="11" font-weight="700" fill="#17142b">${(v/1000).toFixed(1)}k</text>`}).join("");
+ const order={late:0,due:1,paid:2};
+ $("rows").innerHTML=T.map((t,i)=>({t,i,s:status(t)})).sort((a,b)=>order[a.s]-order[b.s]).map(({t,i,s})=>`<tr class="${s==="late"?"late":""}"><td><span class="av" style="background:${cols[i%6]}">${t.n.split(" ").map(w=>w[0]).join("").slice(0,2)}</span>${esc(t.n)}</td><td>${esc(t.u)}</td><td>${money(t.r)}</td><td>${ord(t.d)}</td><td><span class="st ${s}">${s}</span></td><td>${t.p?`<button class="mini" data-u="${i}">Undo</button>`:`<button class="mini" data-p="${i}">Mark paid</button><button class="mini" data-w="${i}">Remind</button>`}</td></tr>`).join("");
+}
+const ord=d=>d+(["th","st","nd","rd"][(d%100>10&&d%100<14)?0:d%10<4?d%10:0]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("rows").onclick=e=>{const b=e.target;if(b.dataset.p){T[b.dataset.p].p=true;save();render()}if(b.dataset.u){T[b.dataset.u].p=false;save();render()}
+ if(b.dataset.w){const t=T[b.dataset.w];open(`https://wa.me/${t.ph.replace(/\D/g,"")}?text=${encodeURIComponent(`Hi ${t.n.split(" ")[0]}, friendly reminder that rent of ${money(t.r)} for unit ${t.u} was due on the ${ord(t.d)}. Thank you!`)}`,"_blank")}};
+$("add").onclick=()=>$("dlg").showModal();
+$("dlg").addEventListener("close",()=>{if($("dlg").returnValue!=="ok")return;T.push({n:$("fn").value,u:$("fu").value,r:+$("fr").value,d:+$("fd").value,p:false,ph:$("fp").value||"+1555"});save();$("f").reset();render()});
+render();
+</script>
+</body>
+</html>

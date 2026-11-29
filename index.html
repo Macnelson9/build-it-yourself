@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build It Yourself: the app a developer quoted you $5,000 for</title>
+<meta name="description" content="Business owners: build your own booking page, quote calculator, menu or tracker with AI this weekend. No coding. 31-page step-by-step guide + 30 copy-paste prompts. $30.">
+<meta property="og:title" content="The app a developer quoted you $5,000 for? Build it this weekend.">
+<meta property="og:description" content="Every sample site on this page was built from the prompts in this book. Click them. They work.">
+<meta property="og:image" content="img/salon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f7;--card:#fff;--ink:#11201b;--muted:#566862;--line:#dbe4e0;--brand:#0b3b36;--accent:#0F8A7E;--hi:#eef6f4;--lime:#c6f432}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1412;--card:#14201b;--ink:#eef4f1;--muted:#9fb0a9;--line:#24322d;--accent:#2BB3A0;--hi:#13302a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+a{color:var(--accent)}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em}
+.hero{background:var(--brand);color:#fff;padding:52px 0 70px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:600px;height:600px;right:-200px;top:-260px;border-radius:50%;background:radial-gradient(circle,#2BB3A066,transparent 70%)}
+.hero .wrap{position:relative}
+.kicker{display:inline-block;letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:700;color:#0b3b36;background:var(--lime);padding:5px 12px;border-radius:999px}
+.hero h1{font-size:clamp(38px,6.4vw,72px);line-height:1.02;margin:18px 0 18px;max-width:900px;font-weight:800}
+.hero h1 s{text-decoration-thickness:5px;text-decoration-color:#ff6b5a;color:#9fd3cb}
+.hero h1 mark{background:none;color:var(--lime)}
+.lead{font-size:20px;color:#d4ebe6;max-width:680px;margin:0 0 26px}
+.btn{display:inline-block;background:var(--lime);color:#0b3b36;font-weight:800;font-size:19px;padding:17px 30px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px -10px #c6f43299}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff55;box-shadow:none;margin-left:8px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.under{font-size:14px;color:#a9d3cb;margin-top:12px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.strip a{display:block;border-radius:12px;overflow:hidden;border:1px solid #ffffff33;transition:.2s}
+.strip a:hover{transform:translateY(-4px)}
+.strip img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(30px,4.4vw,44px);line-height:1.1;margin:0 0 16px;font-weight:800}
+.sub{color:var(--muted);font-size:19px;max-width:720px;margin:0 0 30px}
+.cost{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.cost div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.cost b{display:block;font:800 40px "Bricolage Grotesque";letter-spacing:-.02em}
+.cost .bad b{color:#d0473a}.cost .good{border:2px solid var(--accent)}.cost .good b{color:var(--accent)}
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.demo img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.demo .in{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.demo h3{margin:0;font-size:24px}
+.demo .who{color:var(--muted);margin:2px 0 12px;font-size:15px}
+.demo ul{margin:0 0 14px;padding-left:20px;color:var(--muted);font-size:15px}
+.demo details{background:var(--hi);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.demo summary{cursor:pointer;font-weight:700}
+.demo pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0 0}
+.open{margin-top:auto;display:inline-block;text-align:center;background:var(--ink);color:var(--bg);padding:13px;border-radius:12px;font-weight:700;text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;margin-bottom:10px}
+.steps h3{margin:0 0 4px;font-size:19px}.steps p{margin:0;color:var(--muted);font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{padding:7px 0 7px 32px;position:relative}
+ul.check li::before{content:"✓";position:absolute;left:4px;top:6px;color:var(--accent);font-weight:900}
+ul.x li::before{content:"✕";color:#d0473a}
+.toc li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.objection{background:var(--card);border-left:5px solid var(--accent);border-radius:12px;padding:18px 22px;font-size:19px}
+.price{text-align:center;background:var(--brand);color:#fff;border:0}
+.price h2{color:#fff}
+.offer{max-width:560px;margin:0 auto;background:#fff;color:#11201b;border-radius:24px;padding:30px;text-align:left}
+.offer .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #dbe4e0}
+.offer .row span:last-child{color:#566862}
+.amt{font:800 72px/1 "Bricolage Grotesque";text-align:center;margin:20px 0 4px;letter-spacing:-.03em}
+.amt small{font-size:22px;color:#566862;font-weight:500}
+.offer .btn{display:block;text-align:center;margin-top:16px}
+.guar{display:flex;gap:12px;align-items:center;margin-top:16px;font-size:14px;color:#566862}
+.guar svg{flex:none;width:42px;height:42px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--muted);margin:10px 0 0}
+footer{color:var(--muted);font-size:14px;padding:32px 0 90px}
+.stick{position:fixed;left:0;right:0;bottom:0;background:var(--brand);padding:10px 16px;display:none;justify-content:center;z-index:5}
+.stick .btn{padding:12px 22px;font-size:17px}
+@media (max-width:820px){
+ .hero{padding:34px 0 44px}
+ .strip{grid-template-columns:1fr 1fr}
+ .cost,.demos,.grid2{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .btn.ghost{display:none}
+ .stick{display:flex}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">For business owners. Zero coding.</span>
+    <h1>The app a developer quoted you <s>$5,000</s> for? <mark>Build it yourself this weekend.</mark></h1>
+    <p class="lead">Every site below was built by AI from the prompts in this book. Click them. They work. In two evenings, you'll have one for your own business, live on the internet.</p>
+    <a class="btn" href="#buy">Get the book + prompts · $30</a><a class="btn ghost" href="#samples">See what it builds ↓</a>
+    <div class="under">Instant PDF download · 31 pages · 30 copy-paste prompts · 10 ready-made app plans</div>
+    <div class="strip">
+      <a href="demos/salon/" aria-label="Open the salon booking demo"><img src="img/salon.jpg" alt="Glow Studio salon booking site"></a>
+      <a href="demos/quote/" aria-label="Open the cleaning quote demo"><img src="img/quote.jpg" alt="Sparkle and Co instant quote calculator"></a>
+      <a href="demos/menu/" aria-label="Open the restaurant menu demo"><img src="img/menu.jpg" alt="Mama Ada's Kitchen order menu"></a>
+      <a href="demos/rent/" aria-label="Open the rent tracker demo"><img src="img/rent.jpg" alt="RentBook landlord dashboard"></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Right now, the lack of an app is costing you.</h2>
+    <p class="sub">Not in one big bill. In small leaks you stopped noticing: the WhatsApp replies at 11pm, the double booking, the quote you priced wrong, the customer who gave up waiting and went next door.</p>
+    <div class="cost">
+      <div class="bad"><small>Hiring an agency</small><b>$3,000+</b>and weeks of back-and-forth before you see anything</div>
+      <div class="bad"><small>Doing nothing</small><b>Hours/week</b>answering the same questions, by hand, forever</div>
+      <div class="good"><small>Building it yourself</small><b>$30</b>plus mostly free tools, and you own it and can change it any time</div>
+    </div>
+  </div>
+</section>
+
+<section id="samples">
+  <div class="wrap">
+    <h2>Don't take my word for it. Click these.</h2>
+    <p class="sub">Four real, working sites for four kinds of local business. Each one was built with AI using the exact method and prompts in the book. Open the "prompt we started with" to see how little you have to type.</p>
+    <div class="demos">
+      <article class="demo">
+        <img src="img/salon.jpg" alt="Glow Studio booking site screenshot" loading="lazy">
+        <div class="in"><h3>Glow Studio</h3><div class="who">Hair salon · booking page + owner dashboard</div>
+        <ul><li>Customers pick a service, day and time; taken slots disappear</li><li>Closed on Sundays, no past times, phone required</li><li>Owner view: confirm, cancel, one-tap WhatsApp confirmation</li></ul>
+        <details><summary>The prompt we started with</summary><pre>I want to build a simple web app for my hair salon. Customers see my services and prices, pick a service, date and time (9am to 6pm, 30-minute slots, closed Sundays, hide taken slots), enter name and WhatsApp number, and send a request. I get an owner view with Confirm and Cancel buttons and a WhatsApp button for each booking. Soft pink and black, friendly, mobile-first. Only build the Home screen for now.</pre></details>
+        <a class="open" href="demos/salon/">Open the live demo →</a></div>
+      </article>
+      <article class="demo">
+        <img src="img/quote.jpg" alt="Sparkle and Co quote calculator screenshot" loading="lazy">
+        <div class="in"><h3>Sparkle &amp; Co</h3><div class="who">Cleaning company · instant quote calculator</div>
+        <ul><li>Price updates live as customers tap rooms and extras</li><li>Recurring discounts that nudge people to book weekly</li><li>"Book this quote" sends the full order to WhatsApp</li></ul>
+        <details><summary>The prompt we started with</summary><pre>Build a one-page instant quote calculator for my cleaning company. Customer picks type of clean (standard, deep, move-out), frequency (one-time, every 2 weeks save 10%, weekly save 20%), bedrooms and bathrooms with + and − buttons, and extras (oven, fridge, windows, laundry). Show the price live with a line-by-line breakdown and a "Book this quote on WhatsApp" button that sends all the details. Fresh, modern, navy and lime.</pre></details>
+        <a class="open" href="demos/quote/">Open the live demo →</a></div>
+      </article>
+      <article class="demo">
+        <img src="img/menu.jpg" alt="Mama Ada's Kitchen menu screenshot" loading="lazy">
+        <div class="in"><h3>Mama Ada's Kitchen</h3><div class="who">Food vendor · digital menu + WhatsApp ordering</div>
+        <ul><li>Menu by category with a running order total</li><li>Pickup or delivery, with address only when needed</li><li>Order arrives in WhatsApp, already written out</li></ul>
+        <details><summary>The prompt we started with</summary><pre>Build a digital menu for my food business. Categories (Rice, Soups, Grill, Sides, Drinks), each dish with a name, short description and price, and + / − buttons. A bar at the bottom shows items and total. Tapping it opens the order: choose pickup or delivery (+$4, ask for address), enter name, and "Send order on WhatsApp" opens WhatsApp with the order written out. Warm, dark, appetising.</pre></details>
+        <a class="open" href="demos/menu/">Open the live demo →</a></div>
+      </article>
+      <article class="demo">
+        <img src="img/rent.jpg" alt="RentBook dashboard screenshot" loading="lazy">
+        <div class="in"><h3>RentBook</h3><div class="who">Landlord · rent tracker dashboard</div>
+        <ul><li>See collected vs owed this month at a glance</li><li>Late tenants float to the top in red automatically</li><li>"Remind" sends a polite WhatsApp nudge in one tap</li></ul>
+        <details><summary>The prompt we started with</summary><pre>Build a rent tracker for a landlord. A list of tenants with unit, monthly rent and due day. Mark each as paid. Anyone more than 3 days past due shows as late in red at the top. Show totals collected and still owed this month, a ring chart of paid/due/late, and a bar chart of the last 6 months. A Remind button opens WhatsApp with a polite reminder. Clean, modern dashboard.</pre></details>
+        <a class="open" href="demos/rent/">Open the live demo →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>If you can send a WhatsApp message, you can do this.</h2>
+    <p class="sub">The book turns "I wish I had an app" into a live link, in four moves.</p>
+    <div class="steps">
+      <div><h3>Pick</h3><p>Find the one tool that would save you the most time, and shrink it to something you can finish.</p></div>
+      <div><h3>Plan</h3><p>Fill in a one-page template the AI understands. A full worked example is included.</p></div>
+      <div><h3>Build</h3><p>Paste the prompts, one screen at a time. Fix anything that breaks with the "fix-it loop."</p></div>
+      <div><h3>Launch</h3><p>Put it online at your own link, safely, and share it with customers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="objection"><b>"But AI apps are always buggy and insecure."</b><br>Most are, because people skip the boring parts. Chapter 8 is a ten-point safety check that covers secret keys, customer data, logins and backups, and the book tells you honestly when to hire a professional instead.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid2">
+    <div>
+      <h2>What's inside</h2>
+      <ol class="toc">
+        <li>Pick the right first project</li>
+        <li>Your toolkit (mostly free)</li>
+        <li>Write a one-page spec, with a full example</li>
+        <li>Your first build, step by step</li>
+        <li>Prompting that works, and the fix-it loop</li>
+        <li>Data, logins and payments</li>
+        <li>Put it online</li>
+        <li>Keep it safe: the ten-point check</li>
+        <li>Grow it, and turn it into income</li>
+        <li><b>Bonus:</b> 30-prompt library, 10 starter app plans, one-page cheat sheet</li>
+      </ol>
+    </div>
+    <div>
+      <h2>This is for you if…</h2>
+      <ul class="check">
+        <li>You run a shop, salon, kitchen, rental, cleaning, tutoring or service business</li>
+        <li>You've got an app idea and no budget for a developer</li>
+        <li>You're tired of doing by hand what software should do</li>
+      </ul>
+      <h3 style="margin-top:24px">It's not for you if…</h3>
+      <ul class="check x">
+        <li>You're already a developer</li>
+        <li>You need banking, medical or enterprise software</li>
+      </ul>
+      <p style="color:var(--muted);font-size:15px;margin-top:20px">Written by Uche, a software developer who builds and ships live products, including a payments app that has processed over $12,000. This is the method I'd give a friend.</p>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="buy">
+  <div class="wrap">
+    <h2>Your first app, for less than one hour of a developer's time.</h2>
+    <div class="offer">
+      <div class="row"><span>Build It Yourself (31-page guide)</span><span>✓</span></div>
+      <div class="row"><span>30 copy-paste prompts</span><span>✓</span></div>
+      <div class="row"><span>10 ready-made app plans for local businesses</span><span>✓</span></div>
+      <div class="row"><span>Ten-point safety checklist</span><span>✓</span></div>
+      <div class="row"><span>One-page cheat sheet</span><span>✓</span></div>
+      <div class="row"><span>Free updates to this edition</span><span>✓</span></div>
+      <div class="amt">$30 <small>one time</small></div>
+      <a class="btn" href="CHECKOUT_URL">Get instant access →</a>
+      <div class="guar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l17 6v13c0 11-7.4 19.6-17 23C14.4 41.6 7 33 7 22V9z" fill="#0F8A7E"/><path d="M16 24l6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>7-day no-questions refund.</b> Build something with it. If it doesn't help, email me and you get every cent back.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>I've never written a line of code. Really?</summary><p>Really. You never write code. You describe what you want in plain English and the AI writes it. The book teaches you how to describe it so the result actually works.</p></details>
+    <details><summary>Which AI tools does it use? Do I have to pay for them?</summary><p>All-in-one app builders, AI chat assistants and free hosting. Most have free tiers that are enough for your first project.</p></details>
+    <details><summary>How fast can I have something live?</summary><p>Most people can get a simple first version working in one or two evenings by following Chapters 3 and 4.</p></details>
+    <details><summary>Can I build the sample sites myself?</summary><p>Yes. The starting prompts are on this page, and the book shows every step after that, plus 10 more app plans.</p></details>
+    <details><summary>Can I pay from outside Nigeria?</summary><p>Yes. Checkout accepts international cards.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Questions? Email <a href="mailto:SUPPORT_EMAIL">SUPPORT_EMAIL</a></p>
+    <p>Sample businesses are fictional demos. Education only; results depend on your effort and the tools you choose.</p>
+  </div>
+</footer>
+
+<div class="stick"><a class="btn" href="#buy">Get the book · $30</a></div>
+</body>
+</html>

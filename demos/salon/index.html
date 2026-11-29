@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glow Studio · Book your appointment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#140c10;--pink:#ff8fb1;--rose:#ffd6e3;--blush:#fff4f7;--muted:#7a6670;--line:#f1d9e1}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--blush)}
+a{color:inherit}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;max-width:1100px;margin:0 auto}
+.logo{font:800 24px Fraunces,serif;letter-spacing:-.02em}
+.logo i{color:var(--pink);font-style:normal}
+.tabs button{border:1px solid var(--ink);background:none;padding:8px 14px;border-radius:999px;font:500 14px Inter;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff}
+.hero{max-width:1100px;margin:0 auto;padding:30px 20px 50px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font:800 clamp(44px,7vw,86px)/.95 Fraunces,serif;letter-spacing:-.03em;margin:0 0 18px}
+.hero h1 em{font-style:italic;color:var(--pink);font-weight:600}
+.hero p{font-size:19px;color:var(--muted);max-width:440px}
+.art{aspect-ratio:4/5;border-radius:220px 220px 28px 28px;background:
+ radial-gradient(circle at 30% 25%,#fff 0 9%,transparent 10%),
+ radial-gradient(circle at 70% 60%,#ffb8cc 0 22%,transparent 23%),
+ linear-gradient(160deg,#ff8fb1,#ffcadb 55%,#140c10 140%);position:relative;overflow:hidden;box-shadow:0 30px 60px -20px #ff8fb188}
+.art::after{content:"";position:absolute;inset:auto -20% -30% -20%;height:60%;background:radial-gradient(ellipse at center,#140c10 0 40%,transparent 70%);opacity:.8}
+.art span{position:absolute;left:22px;bottom:22px;z-index:2;color:#fff;font:600 15px Inter;background:#140c1099;backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px}
+.cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:16px 26px;border-radius:999px;font-weight:700;margin-top:8px;border:0;font-size:16px;cursor:pointer}
+.cta:hover{background:#000}
+section{max-width:1100px;margin:0 auto;padding:30px 20px 60px}
+h2{font:700 38px Fraunces,serif;letter-spacing:-.02em;margin:0 0 20px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;cursor:pointer;transition:.2s;text-align:left;font:inherit;color:inherit}
+.card:hover,.card.sel{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 14px 30px -14px #ff8fb1}
+.card.sel{outline:2px solid var(--ink)}
+.card b{display:block;font:600 22px Fraunces,serif}
+.card .p{font:800 30px Fraunces,serif;margin-top:16px}
+.card small{color:var(--muted)}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.day{flex:none;width:62px;padding:10px 0;text-align:center;border-radius:16px;border:1px solid var(--line);background:var(--blush);cursor:pointer;font:inherit;color:var(--ink)}
+.day small{display:block;color:var(--muted);font-size:12px}
+.day b{font:700 20px Fraunces,serif}
+.day.sel{background:var(--ink);color:#fff}.day.sel small{color:#ffd6e3}
+.day:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.slot{padding:10px 0;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font:500 14px Inter;color:var(--ink)}
+.slot.sel{background:var(--pink);border-color:var(--pink);font-weight:700}
+.slot:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+input,textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font:inherit;background:var(--blush);color:var(--ink)}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.sum{background:var(--ink);color:#fff;border-radius:18px;padding:16px 18px;margin-top:16px}
+.sum b{color:var(--pink)}
+.err{color:#c0264f;font-size:14px;min-height:20px}
+.done{text-align:center;padding:50px 20px}
+.done h3{font:800 42px Fraunces,serif;margin:0}
+.owner table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}
+.owner th,.owner td{padding:12px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+.owner th{background:var(--ink);color:#fff;font-weight:500}
+.pill{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.requested{background:#fff1c2}.confirmed{background:#c9f5dc}.cancelled{background:#eee;color:#888}
+.act button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;margin:2px;cursor:pointer;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.stats b{display:block;font:800 30px Fraunces,serif}
+.hide{display:none!important}
+.book>*,.hero>*{min-width:0}body{overflow-x:hidden}
+.badge{position:fixed;right:14px;bottom:14px;z-index:9;background:#111;color:#fff;font:600 13px Inter,system-ui;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px #0004}
+.badge span{color:#7fe0d2}
+.tablewrap{overflow-x:auto}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.art{max-height:340px;aspect-ratio:auto;height:340px}.svc{grid-template-columns:1fr 1fr}.book{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="logo">Glow<i>.</i>Studio</div><div class="tabs"><button id="tC" class="on">Book</button> <button id="tO">Owner view</button></div></nav>
+
+<div id="customer">
+<header class="hero">
+  <div>
+    <h1>Hair that makes you <em>glow.</em></h1>
+    <p>Silk presses, braids and styling in a calm, pink-lit studio. Pick your service and time below. No more waiting for a WhatsApp reply.</p>
+    <a class="cta" href="#services">Book in 30 seconds →</a>
+  </div>
+  <div class="art" aria-hidden="true"><span>★ 4.9 from 212 clients (demo)</span></div>
+</header>
+
+<section id="services">
+  <h2>1. Choose a service</h2>
+  <div class="svc" id="svc"></div>
+</section>
+
+<section>
+  <h2>2. Pick a time</h2>
+  <div class="book">
+    <div class="panel">
+      <div class="days" id="days"></div>
+      <div class="slots" id="slots"></div>
+    </div>
+    <form class="panel" id="form" novalidate>
+      <label for="nm">Your name</label><input id="nm" autocomplete="name" placeholder="Ada Obi">
+      <label for="ph">WhatsApp number</label><input id="ph" type="tel" inputmode="tel" placeholder="+1 555 010 2030">
+      <label for="nt">Anything we should know? (optional)</label><textarea id="nt" rows="2" placeholder="e.g. first time, sensitive scalp"></textarea>
+      <div class="sum" id="sum">Pick a service, day and time.</div>
+      <div class="err" id="err"></div>
+      <button class="cta" type="submit" style="width:100%">Send booking request</button>
+    </form>
+  </div>
+</section>
+<section class="done hide" id="done"><h3>You're booked in ✨</h3><p id="doneTxt"></p><button class="cta" id="again">Book another</button></section>
+</div>
+
+<div id="owner" class="hide">
+<section class="owner">
+  <h2>Today at the studio</h2>
+  <div class="stats"><div><small>Requests</small><b id="sR">0</b></div><div><small>Confirmed</small><b id="sC">0</b></div><div><small>Booked value</small><b id="sV">$0</b></div></div>
+  <div class="tablewrap"><table><thead><tr><th>When</th><th>Client</th><th>Service</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p style="color:var(--muted);font-size:14px">Demo data is saved only in your browser.</p>
+</section>
+</div>
+
+<a class="badge" href="../../#samples">Built with the <span>Build It Yourself</span> prompts →</a>
+
+<script>
+const S=[["Silk press",65,90],["Knotless braids",120,180],["Wash & style",45,60],["Trim",25,30]];
+const $=id=>document.getElementById(id);
+let st={svc:null,day:null,time:null};
+const KEY="glow-bookings";
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}};
+const save=b=>{try{localStorage.setItem(KEY,JSON.stringify(b))}catch(e){}};
+let bookings=load();
+const iso=d=>d.toISOString().slice(0,10);
+if(!bookings){const t=new Date();bookings=[
+ {d:iso(t),t:"10:00",n:"Tola A.",p:"+15550101",s:0,st:"confirmed"},
+ {d:iso(t),t:"13:30",n:"Grace M.",p:"+15550102",s:1,st:"requested"},
+ {d:iso(new Date(+t+864e5)),t:"11:00",n:"Jess K.",p:"+15550103",s:2,st:"requested"}];save(bookings)}
+$("svc").innerHTML=S.map((s,i)=>`<button class="card" data-i="${i}"><b>${s[0]}</b><small>${s[2]>=60?s[2]/60+" hr":s[2]+" min"}</small><div class="p">$${s[1]}</div></button>`).join("");
+$("svc").onclick=e=>{const c=e.target.closest(".card");if(!c)return;st.svc=+c.dataset.i;render()};
+const days=[];for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);days.push(d)}
+$("days").onclick=e=>{const b=e.target.closest(".day");if(!b||b.disabled)return;st.day=b.dataset.d;st.time=null;render()};
+$("slots").onclick=e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;st.time=b.dataset.t;render()};
+function render(){
+ document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel",+c.dataset.i===st.svc));
+ $("days").innerHTML=days.map(d=>`<button class="day ${iso(d)===st.day?"sel":""}" data-d="${iso(d)}" ${d.getDay()===0?"disabled title='Closed Sundays'":""}><small>${d.toLocaleDateString("en",{weekday:"short"})}</small><b>${d.getDate()}</b></button>`).join("");
+ const taken=bookings.filter(b=>b.d===st.day&&b.st!=="cancelled").map(b=>b.t);
+ const now=new Date();let html="";
+ for(let h=9;h<18;h++)for(const m of["00","30"]){const t=`${String(h).padStart(2,"0")}:${m}`;const past=st.day===iso(now)&&(h*60+ +m)<=now.getHours()*60+now.getMinutes();html+=`<button class="slot ${t===st.time?"sel":""}" data-t="${t}" ${!st.day||taken.includes(t)||past?"disabled":""}>${fmt(t)}</button>`}
+ $("slots").innerHTML=html;
+ $("sum").innerHTML=st.svc==null?"Pick a service, day and time.":`<b>${S[st.svc][0]}</b> · $${S[st.svc][1]}${st.day?` · ${new Date(st.day+"T12:00").toLocaleDateString("en",{weekday:"long",month:"short",day:"numeric"})}`:""}${st.time?` at ${fmt(st.time)}`:""}`;
+}
+function fmt(t){let[h,m]=t.split(":").map(Number);return `${(h%12)||12}:${String(m).padStart(2,"0")}${h<12?"am":"pm"}`}
+$("form").onsubmit=e=>{e.preventDefault();const n=$("nm").value.trim(),p=$("ph").value.replace(/[^\d+]/g,"");
+ const err=st.svc==null?"Choose a service first.":!st.day?"Pick a day.":!st.time?"Pick a time.":n.length<2?"Add your name.":p.length<7?"Add a valid WhatsApp number.":"";
+ $("err").textContent=err;if(err)return;
+ bookings.push({d:st.day,t:st.time,n,p,s:st.svc,st:"requested",note:$("nt").value});save(bookings);
+ $("doneTxt").textContent=`${S[st.svc][0]} on ${new Date(st.day+"T12:00").toDateString()} at ${fmt(st.time)}. We'll confirm on WhatsApp shortly.`;
+ document.querySelectorAll("#customer>section,#customer>header").forEach(x=>x.classList.add("hide"));$("done").classList.remove("hide");scrollTo(0,0)};
+$("again").onclick=()=>{st={svc:null,day:null,time:null};$("form").reset();document.querySelectorAll("#customer>*").forEach(x=>x.classList.remove("hide"));$("done").classList.add("hide");render()};
+function owner(){
+ const sorted=[...bookings].map((b,i)=>({...b,i})).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
+ $("rows").innerHTML=sorted.map(b=>`<tr><td>${new Date(b.d+"T12:00").toLocaleDateString("en",{month:"short",day:"numeric"})} · ${fmt(b.t)}</td><td>${esc(b.n)}</td><td>${S[b.s][0]}</td><td><span class="pill ${b.st}">${b.st}</span></td><td class="act"><button data-a="confirmed" data-i="${b.i}">Confirm</button><button data-a="cancelled" data-i="${b.i}">Cancel</button><button data-w="${b.i}">WhatsApp</button></td></tr>`).join("");
+ $("sR").textContent=bookings.filter(b=>b.st==="requested").length;$("sC").textContent=bookings.filter(b=>b.st==="confirmed").length;
+ $("sV").textContent="$"+bookings.filter(b=>b.st!=="cancelled").reduce((a,b)=>a+S[b.s][1],0);
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+$("rows").onclick=e=>{const b=e.target;if(b.dataset.a){bookings[b.dataset.i].st=b.dataset.a;save(bookings);owner()}
+ if(b.dataset.w){const x=bookings[b.dataset.w];open(`https://wa.me/${x.p.replace(/\D/g,"")}?text=${encodeURIComponent(`Hi ${x.n}, this is Glow Studio confirming your ${S[x.s][0]} on ${x.d} at ${fmt(x.t)} ✨`)}`,"_blank")}};
+$("tC").onclick=()=>{$("customer").classList.remove("hide");$("owner").classList.add("hide");$("tC").classList.add("on");$("tO").classList.remove("on");render()};
+$("tO").onclick=()=>{$("owner").classList.remove("hide");$("customer").classList.add("hide");$("tO").classList.add("on");$("tC").classList.remove("on");owner()};
+render();
+</script>
+</body>
+</html>
