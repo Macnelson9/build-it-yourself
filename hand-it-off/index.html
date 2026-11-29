@@ -21,7 +21,7 @@ a{color:var(--accent)}
 h1{font-size:clamp(34px,6vw,56px);line-height:1.04;margin:10px 0 16px;letter-spacing:-.02em}
 h1 em{font-style:normal;color:var(--accent2)}
 .hero p.lead{font-size:20px;color:#dcd9f5;margin:0 0 24px}
-.cover{width:100%;max-width:300px;justify-self:center;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:rotate(-2deg)}
+.cover{width:100%;max-width:300px;display:block;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:rotate(-2deg)}
 .btn{display:inline-block;background:var(--accent2);color:#1e1b4b;font-weight:800;font-size:19px;padding:16px 28px;border-radius:12px;text-decoration:none}
 .btn.dark{background:var(--accent);color:#fff}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -82,25 +82,68 @@ footer{color:var(--muted);font-size:14px;padding:32px 0 60px}
 @media (max-width:780px){
  .hero{padding:36px 0 44px}
  .hero .wrap,.calc,.grid2{grid-template-columns:1fr}
- .cover{max-width:200px;order:-1}
+ .tilt{order:-1}.cover{max-width:200px}
  .grid3,.demos,.anchor{grid-template-columns:1fr}
  .stick{display:flex}
  body{padding-bottom:70px}
+}
+
+/* ---- motion ---- */
+html{scroll-behavior:smooth}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transform-origin:0 50%;transform:scaleX(0);z-index:20}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
+.blob.b1{width:420px;height:420px;background:#6d5dfc;top:-120px;right:-80px;animation:drift 18s ease-in-out infinite alternate}
+.blob.b2{width:340px;height:340px;background:#d97706;bottom:-160px;left:-100px;opacity:.3;animation:drift 22s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.15)}}
+.hero .in{opacity:0;transform:translateY(18px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .in:nth-child(2){animation-delay:.08s}.hero .in:nth-child(3){animation-delay:.18s}.hero .in:nth-child(4){animation-delay:.28s}.hero .in:nth-child(5){animation-delay:.38s}
+@keyframes up{to{opacity:1;transform:none}}
+h1 em{background:linear-gradient(90deg,#fbbf24,#fde68a,#f59e0b,#fbbf24);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.tilt{perspective:900px;justify-self:center}
+.cover{transition:transform .25s ease-out;will-change:transform;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(217,119,6,.35)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 4s ease-in-out infinite}
+@keyframes sweep{0%,70%{left:-60%}100%{left:130%}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.reveal.on{opacity:1;transform:none}
+.card,.phone{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.card:hover,.phone:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(30,27,75,.14)}
+.sheet tr.row-in{opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .4s;transition-delay:calc(var(--i,0)*220ms)}
+.on .sheet tr.row-in{opacity:1;transform:none}
+.bubble li{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;transition-delay:calc(var(--i,0)*260ms + 200ms)}
+.on .bubble li{opacity:1;transform:none}
+.big .n{display:inline-block;transition:transform .2s}.big .n.pop{transform:scale(1.08)}
+.day li{opacity:0;transform:translateX(-12px);transition:opacity .45s,transform .45s;transition-delay:calc(var(--i,0)*120ms + 150ms)}
+.grid2 .card.day:last-child li{transform:translateX(12px)}
+.day.on li{opacity:1;transform:none}
+.stick{transform:translateY(110%);transition:transform .35s ease}
+.stick.show{transform:none}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal,.hero .in,.sheet tr.row-in,.bubble li,.day li{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
 <body>
 
+<div class="progress" id="prog"></div>
 <header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap">
     <div>
-      <div class="kicker">For busy people, not programmers</div>
-      <h1>You're losing <em>5 hours a week</em> to chores an AI could do tonight.</h1>
-      <p class="lead">Sorting email. Logging receipts. Planning meals. Chasing school dates. Paying for subscriptions you forgot. <strong>Hand It Off</strong> shows you, click by click, how to set up AI agents that do it for you, while you stay in control.</p>
-      <a class="btn" href="https://selar.com/669v29977j">Get my hours back for $30</a>
-      <div class="small">46-page PDF · 12 step-by-step recipes · 38 copy-paste briefs · 30-day plan. Instant download.</div>
+      <div class="kicker in">For busy people, not programmers</div>
+      <h1 class="in">You're losing <em>5 hours a week</em> to chores an AI could do tonight.</h1>
+      <p class="lead in">Sorting email. Logging receipts. Planning meals. Chasing school dates. Paying for subscriptions you forgot. <strong>Hand It Off</strong> shows you, click by click, how to set up AI agents that do it for you, while you stay in control.</p>
+      <a class="btn in" href="https://selar.com/669v29977j">Get my hours back for $30</a>
+      <div class="small in">46-page PDF · 12 step-by-step recipes · 38 copy-paste briefs · 30-day plan. Instant download.</div>
     </div>
-    <img class="cover" src="cover.png" alt="Cover of the ebook Hand It Off">
+    <div class="tilt"><img class="cover" id="cover" src="cover.png" alt="Cover of the ebook Hand It Off"></div>
   </div>
 </header>
 
@@ -301,10 +344,38 @@ function upd(){
   ids.forEach(i=>document.getElementById(i+'o').textContent=v[i]+(i==='e'?' /day':' /wk'));
   const weekly=v.e*7+v.m+v.f+v.c+v.r;
   const hrs=Math.round(weekly*52/60*0.7);
-  document.getElementById('hrs').textContent=hrs;
-  document.getElementById('usd').textContent='$'+(hrs*10).toLocaleString();
+  if(window.__animateHours)window.__animateHours(hrs);else{document.getElementById('hrs').textContent=hrs;document.getElementById('usd').textContent='$'+(hrs*10).toLocaleString();}
 }
 ids.forEach(i=>document.getElementById(i).addEventListener('input',upd));upd();
+</script>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// reveal on scroll, with stagger inside groups
+const sel='section h2,section .sub2,.calc>*,.grid2>*,.grid3>*,.demos>*,.anchor>*,.price .card,.lead2,.faq details,.toc,.prompt,ul.check li,.cap';
+const els=[...document.querySelectorAll(sel)];
+const seen=new Set();
+els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>els.includes(c));el.style.setProperty('--i',Math.min(sib.indexOf(el),6));el.classList.add('reveal');});
+document.querySelectorAll('.sheet tr:not(:first-child)').forEach((r,i)=>{r.classList.add('row-in');r.style.setProperty('--i',i)});
+document.querySelectorAll('.bubble li,.day li').forEach(li=>{li.style.setProperty('--i',[...li.parentElement.children].indexOf(li))});
+if(RM||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('on'));document.querySelectorAll('.demos>*,.day').forEach(e=>e.classList.add('on'));}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+els.forEach(e=>io.observe(e));document.querySelectorAll('.day').forEach(e=>io.observe(e));}
+// scroll progress + sticky CTA after hero
+const prog=document.getElementById('prog'),stick=document.querySelector('.stick'),hero=document.querySelector('.hero');let tick=false;
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const d=document.documentElement;prog.style.transform='scaleX('+(scrollY/(d.scrollHeight-innerHeight||1))+')';stick.classList.toggle('show',scrollY>hero.offsetHeight*.8);tick=false})},{passive:true});
+// 3D tilt on the cover (mouse only)
+const cv=document.getElementById('cover');
+if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){hero.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;cv.style.transform=`rotateY(${x*18}deg) rotateX(${-y*14}deg) rotate(-2deg)`});hero.addEventListener('mouseleave',()=>cv.style.transform='rotate(-2deg)');}
+// count-up the calculator number
+const n=document.getElementById('hrs'),usd=document.getElementById('usd');let cur=0,raf;
+function animateTo(t){cancelAnimationFrame(raf);if(RM){n.textContent=t;usd.textContent='$'+(t*10).toLocaleString();cur=t;return}const s=cur,t0=performance.now();
+ (function f(now){const k=Math.min(1,(now-t0)/600),e=1-Math.pow(1-k,3),v=Math.round(s+(t-s)*e);n.textContent=v;usd.textContent='$'+(v*10).toLocaleString();if(k<1)raf=requestAnimationFrame(f);else{cur=t;n.classList.add('pop');setTimeout(()=>n.classList.remove('pop'),180)}})(t0)}
+const big=document.querySelector('.big');
+if(!RM&&'IntersectionObserver' in window){const t=+n.textContent;n.textContent=0;usd.textContent='$0';const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){animateTo(+t);o.disconnect()}},{threshold:.5});o.observe(big);}
+window.__animateHours=animateTo;
+})();
 </script>
 </body>
 </html>
